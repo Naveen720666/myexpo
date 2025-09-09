@@ -1,3 +1,5 @@
+// app/(auth)/frist.tsx
+import { Stack, useRouter } from "expo-router";
 import React from "react";
 import {
   StyleSheet,
@@ -9,83 +11,82 @@ import {
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
 
 // Background image
-const BGIMAGE =  require("../../assets/images/images.jpeg"); // 🔧 replace with your image
+const BGIMAGE = require("../../assets/images/fristbg.png");
 // Illustration image
-const ILLUSTRATION = require("../../assets/images/frist-remove.png");
+const ILLUSTRATION = require("../../assets/images/frist3.png");
 
 const First = () => {
   const router = useRouter();
 
   return (
-    <ImageBackground
-      source={BGIMAGE}
-      style={styles.container}
-      resizeMode="cover"
-    >
-      <StatusBar 
-    //   barStyle="light-content"
-       />
-      <SafeAreaView style={styles.overlay}>
-        {/* Brand Header */}
-        <View style={styles.header}>
-          <View style={styles.logoMark}>
-            {/* <View style={styles.logoRoof} />
-            <View style={styles.logoBody} /> */}
-            <Image source={require("../../assets/images/frist2.png")} style={styles.iconimage}/>
+    <>
+      {/* 🔥 This removes the default navigation header */}
+      <Stack.Screen options={{ headerShown: false }} />
+
+      <ImageBackground
+        source={BGIMAGE}
+        style={styles.container}
+        resizeMode="cover"
+      >
+        {/* 🔥 Hide OS status bar */}
+        {/* <StatusBar hidden /> */}
+        <SafeAreaView style={styles.overlay}>
+          {/* Brand Header */}
+          <View style={styles.header}>
+            <View style={styles.logoMark}>
+              <Image
+                source={require("../../assets/images/logo.png")}
+                style={styles.iconimage}
+              />
+            </View>
+            {/* <View>
+              <Text style={styles.brandTop}>SmartDesi</Text>
+              <Text style={styles.brandMain}>Dukan</Text>
+            </View> */}
           </View>
-          <View>
-            <Text style={styles.brandTop}>SmartDesi</Text>
-            <Text style={styles.brandMain}>Dukan</Text>
+
+          {/* Tagline */}
+          <Text style={styles.tagline}>
+            Bharat ka <Text style={styles.taglineAccent}>Apna Bazaar</Text>
+          </Text>
+
+          {/* Illustration */}
+          <View style={styles.artWrap}>
+            <Image
+              source={ILLUSTRATION}
+              resizeMode="contain"
+              style={styles.art}
+              accessible
+              accessibilityLabel="Welcome illustration"
+            />
           </View>
-        </View>
 
-        {/* Tagline */}
-        <Text style={styles.tagline}>
-          Bharat ka <Text style={styles.taglineAccent}>Apna Bazaar</Text>
-        </Text>
-
-        {/* Illustration */}
-        <View style={styles.artWrap}>
-          <Image
-            source={ILLUSTRATION}
-            resizeMode="contain"
-            style={styles.art}
-            accessible
-            accessibilityLabel="Welcome illustration"
-          />
-        </View>
-
-        {/* CTA Section */}
-        <View style={styles.ctaArea}>
-          <TouchableOpacity
-            accessibilityRole="button"
-            style={styles.startBtn}
-            activeOpacity={0.9}
-            onPress={() => router.push("/(auth)/wellcome")}
-          >
-            <Text style={styles.startText}>Start</Text>
-          </TouchableOpacity>
-        </View>
-      </SafeAreaView>
-    </ImageBackground>
+          {/* CTA Section */}
+          <View style={styles.ctaArea}>
+            <TouchableOpacity
+              accessibilityRole="button"
+              style={styles.startBtn}
+              activeOpacity={0.9}
+              onPress={() => router.push("/(auth)/wellcome")}
+            >
+              <Text style={styles.startText}>Start</Text>
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+      </ImageBackground>
+    </>
   );
 };
 
 export default First;
 
 const styles = StyleSheet.create({
-  container: { flex: 1,
-    width:"100%",
-    height:"100%",
-    overflow:"hidden"
-   },
+  container: { flex: 1, width: "100%", height: "100%", overflow: "hidden" },
 
   overlay: {
     flex: 1,
-    // backgroundColor: "rgba(194, 79, 79, 0.3)", // dark overlay so text is visible
   },
 
   header: {
@@ -93,44 +94,26 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     flexDirection: "row",
     alignItems: "center",
-    // padding:30,
-    
     gap: 12,
   },
 
   logoMark: {
-    width: 114,
+    width: 140,
     height: 114,
     borderRadius: 10,
-    // backgroundColor: "#FFEDD1",
     alignItems: "center",
     justifyContent: "center",
   },
-  iconimage:{
-      height:"100%",
-      width:"110%",
-    
-  },
-  logoRoof: {
-    width: 26,
-    height: 10,
-    backgroundColor: "#A0522D",
-    borderTopLeftRadius: 4,
-    borderTopRightRadius: 4,
-    transform: [{ translateY: -2 }],
-  },
-  logoBody: {
-    width: 22,
-    height: 16,
-    backgroundColor: "#7B341E",
-    borderBottomLeftRadius: 3,
-    borderBottomRightRadius: 3,
+
+  iconimage: {
+    height: "100%",
+    width: "110%",
   },
 
   brandTop: {
     fontSize: 22,
     fontWeight: "700",
-    color: "#fff", // white on dark bg
+    color: "#fff",
     letterSpacing: 0.3,
   },
   brandMain: {
@@ -141,21 +124,19 @@ const styles = StyleSheet.create({
   },
 
   tagline: {
-    marginTop: 8,
+    // marginTop: 8,
     textAlign: "center",
     color: "#fff",
     fontSize: 14,
     fontWeight: "600",
   },
-  taglineAccent: { color: "#FFD700" },
+  taglineAccent: { color: "#a7a195ff" },
 
   artWrap: {
-    marginTop: 68,
+    // marginTop: 68,
     alignItems: "center",
     justifyContent: "center",
-    // paddingHorizontal: -74,
-    width:"100%",
-    // backgroundColor:"red",
+    width: "100%",
   },
   art: { width: "100%", height: 380, borderRadius: 24 },
 
@@ -165,7 +146,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFB000",
     borderRadius: 12,
     paddingVertical: 16,
-    marginTop:16,
+    marginTop: 16,
     alignItems: "center",
     shadowColor: "#000",
     shadowOpacity: 0.08,
@@ -178,5 +159,4 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     letterSpacing: 0.3,
   },
-  
 });

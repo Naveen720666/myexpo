@@ -13,7 +13,7 @@ const LANGUAGES = [
 export default function LanguageSelect() {
   const router = useRouter();
 
-  const selectLang = async (code:string) => {
+  const selectLang = async (code: string) => {
     await setAppLanguage(code);
     router.replace("/login");
   };

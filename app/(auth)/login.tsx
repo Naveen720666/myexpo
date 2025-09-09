@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import i18n from "../../src/il8n/il8n";
 import { useTranslation } from "react-i18next";
-
 import {
   Image,
   Platform,
@@ -17,35 +16,45 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Login = () => {
   const router = useRouter();
+  const { t } = useTranslation();
+
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [generatedOtp, setGeneratedOtp] = useState("");
-  const [otpSent, setOtpSent] = useState(false); // ✅ Track OTP status
+  const [otpSent, setOtpSent] = useState(false);
 
   // Generate OTP
   const sendOtp = () => {
-    if (phone.length < 10) {
+    if (phone.length !== 10) {
       alert("Enter valid mobile number");
       return;
     }
     const newOtp = Math.floor(1000 + Math.random() * 9000).toString();
     setGeneratedOtp(newOtp);
-    setOtpSent(true); // ✅ Hide number input, show OTP input
+    setOtpSent(true);
     alert("Your OTP is: " + newOtp); // demo only
   };
 
-  // Verify OTP
+  // Verify OTP & Navigate
   const verifyOtp = async () => {
     if (otp === generatedOtp) {
       await AsyncStorage.setItem("isLoggedIn", "true");
       await AsyncStorage.setItem("userPhone", phone);
-      router.replace("/(auth)/register"); // ✅ navigate to Home
+
+      // 🔹 Check if user already registered
+      const userName = await AsyncStorage.getItem("userName");
+
+      if (userName) {
+        // ✅ Existing user → go to home/tabs
+        router.replace("/(auth)/register");
+      } else {
+        // 🆕 New user → go to register
+        router.replace("/(auth)/register");
+      }
     } else {
       alert("Invalid OTP");
     }
   };
-    const { t } = useTranslation();
-
 
   return (
     <KeyboardAvoidingView
@@ -75,15 +84,16 @@ const Login = () => {
         />
       </View>
 
-      {/* If OTP not sent → show Phone input */}
+      {/* Phone input (if OTP not sent) */}
       {!otpSent && (
         <>
           <TextInput
             style={styles.input}
             placeholder="Enter Mobile Number"
             keyboardType="phone-pad"
+            maxLength={10}
             value={phone}
-            onChangeText={setPhone}
+            onChangeText={(text) => setPhone(text.replace(/\D/g, ""))} // only digits
           />
           <TouchableOpacity style={styles.btn} onPress={sendOtp}>
             <Text style={styles.btnText}>{t("Send OTP")}</Text>
@@ -91,7 +101,7 @@ const Login = () => {
         </>
       )}
 
-      {/* If OTP sent → show OTP input */}
+      {/* OTP input (if OTP sent) */}
       {otpSent && (
         <>
           <TextInput
@@ -101,9 +111,15 @@ const Login = () => {
             value={otp}
             onChangeText={setOtp}
           />
-
           <TouchableOpacity style={styles.btn} onPress={verifyOtp}>
-            <Text style={styles.btnText}>Verify & Login</Text>
+            <Text style={styles.btnText}>Verify & Continue</Text>
+          </TouchableOpacity>
+
+          {/* Register link (optional extra) */}
+          <TouchableOpacity onPress={() => router.push("/(auth)/register")}>
+            <Text style={styles.registerLink}>
+              Don’t have an account? Register
+            </Text>
           </TouchableOpacity>
         </>
       )}
@@ -187,4 +203,10 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   btnText: { color: "#fff", fontWeight: "bold" },
+  registerLink: {
+    color: "blue",
+    textAlign: "center",
+    marginTop: 10,
+    fontWeight: "600",
+  },
 });

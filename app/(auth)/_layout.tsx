@@ -23,8 +23,8 @@
 //       <Stack.Screen name ="frist"/>
 //       <Stack.Screen name="wellcome" />
 //       <Stack.Screen name="login" />
-      
-      
+
+
 //     </Stack>
 //   );
 // }

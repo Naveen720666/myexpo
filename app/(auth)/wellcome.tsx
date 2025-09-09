@@ -11,7 +11,7 @@ import {
   FlatList,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import i18n from "../../src/il8n/il8n"; // 👈 your i18n config
 
@@ -24,8 +24,7 @@ const LANGUAGES: { code: LangCode; label: string }[] = [
   { code: "ta", label: "தமிழ்" },
 ];
 
-const ILLUSTRATION =
-  "https://avatars.mds.yandex.net/i?id=34779406eb52026dc0e62efa23345d732783f4e2-16491903-images-thumbs&n=13";
+// const ILLUSTRATION ={require("../../assets/images/welcome.png")};
 
 type LanguageSelectProps = {
   value: LangCode;
@@ -42,6 +41,8 @@ function LanguageSelect({ value, onChange }: LanguageSelectProps) {
 
   return (
     <>
+      <Stack.Screen options={{ headerShown: false }} />
+
       <Pressable onPress={() => setOpen(true)} style={styles.select}>
         <Text style={styles.selectText}>{current}</Text>
         <Text style={styles.chevron}>▾</Text>
@@ -84,38 +85,43 @@ export default function WelcomeScreen() {
   const { t } = useTranslation();
 
   return (
-    <LinearGradient
-      colors={["#FFF6E5", "#FFF2D6", "#FFF9EE"]}
-      style={styles.container}
-    >
-      <StatusBar barStyle="dark-content" />
-      <View style={styles.header}>
-        <View style={styles.logoMark}>
-          <View style={styles.logoRoof} />
-          <View style={styles.logoBody} />
+    <>
+      <LinearGradient
+        colors={["#FFF6E5", "#FFF2D6", "#FFF9EE"]}
+        style={styles.container}
+      >
+        <StatusBar barStyle="dark-content" />
+        <View style={styles.header}>
+          <View style={styles.logoMark}>
+            <View style={styles.logoRoof} />
+            <View style={styles.logoBody} />
+          </View>
+          <View>
+            <Text style={styles.brandTop}>{t("SmartDesi")}</Text>
+            <Text style={styles.brandMain}>{t("Dukan")}</Text>
+          </View>
         </View>
-        <View>
-          <Text style={styles.brandTop}>{t("SmartDesi")}</Text>
-          <Text style={styles.brandMain}>{t("Dukan")}</Text>
+
+        <Text style={styles.tagline}>{t("tagline")}</Text>
+
+        <View style={styles.artWrap}>
+          <Image
+            source={require("../../assets/images/Welcome.png")}
+
+            resizeMode="contain" style={styles.art} />
         </View>
-      </View>
 
-      <Text style={styles.tagline}>{t("tagline")}</Text>
-
-      <View style={styles.artWrap}>
-        <Image source={{ uri: ILLUSTRATION }} resizeMode="contain" style={styles.art} />
-      </View>
-
-      <View style={styles.ctaArea}>
-        <LanguageSelect value={lang} onChange={setLang} />
-        <TouchableOpacity
-          style={styles.startBtn}
-          onPress={() => router.push("/(auth)/login")}
-        >
-          <Text style={styles.startText}>{t("start")}</Text>
-        </TouchableOpacity>
-      </View>
-    </LinearGradient>
+        <View style={styles.ctaArea}>
+          <LanguageSelect value={lang} onChange={setLang} />
+          <TouchableOpacity
+            style={styles.startBtn}
+            onPress={() => router.push("/(auth)/login")}
+          >
+            <Text style={styles.startText}>{t("start")}</Text>
+          </TouchableOpacity>
+        </View>
+      </LinearGradient>
+    </>
   );
 }
 
@@ -159,9 +165,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 24,
+    // backgroundColor: "red",
     height: "40%",
   },
-  art: { width: "100%", height: "100%" },
+  art: { width: "100%", height:'200%',marginTop: 78, },
   ctaArea: { marginTop: 36, paddingHorizontal: 24, gap: 12 },
   select: {
     flexDirection: "row",
